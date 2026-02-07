@@ -1,0 +1,110 @@
+{
+  "personal_info": {
+    "name": "John Doe",
+    "about": "I am a software engineer with a passion for building web applications.",
+    "email": "john.doe@example.com",
+    "phone": "+1234567890",
+    "address": "123 Main St, Anytown, USA",
+    "city": "Anytown",
+    "state": "CA",
+    "zip": "12345",
+    "country": "USA",
+    "social_media": [
+      {
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/in/john-doe",
+        "icon": "linkedin"
+      },
+      {
+        "name": "Twitter",
+        "url": "https://www.twitter.com/john-doe",
+        "icon": "twitter"
+      },
+      {
+        "name": "Instagram",
+        "url": "https://www.instagram.com/john-doe",
+        "icon": "instagram"
+      },
+      {
+        "name": "Facebook",
+        "url": "https://www.facebook.com/john-doe",
+        "icon": "facebook"
+      },
+      {
+        "name": "GitHub",
+        "url": "https://www.github.com/john-doe",
+        "icon": "github"
+      }
+    ]
+  },
+  "education": {
+    "schools": [
+      {
+        "name": "University of Anytown",
+        "degree": "Bachelor of Science in Computer Science",
+        "year": "2018-2022"
+      }
+    ]
+  },
+  "experience": {
+    "companies": [
+      {
+        "name": "Company Name",
+        "position": "Software Engineer",
+        "year": "2018-2022"
+      }
+    ]
+  },
+  "skills": [
+    {
+      "name": "JavaScript",
+      "level": "90%"
+    }
+  ],
+  "technologies": [
+    {
+      "name": "React",
+      "icon": "react",
+      "level": "Expert"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Project Name",
+      "image": "https://www.john-doe.com/image.png",
+
+      "is_featured": true,
+      "description": "Project Description",
+      "urls": [
+        {
+          "name": "GitHub",
+          "url": "https://www.github.com/john-doe"
+        },
+        {
+          "name": "Website",
+          "url": "https://www.john-doe.com"
+        },
+        {
+          "name": "Demo",
+          "url": "https://www.john-doe.com/demo"
+        }
+      ],
+      "technologies": [
+        {
+          "name": "React",
+          "icon": "react"
+        },
+        {
+          "name": "Node.js",
+          "icon": "nodejs"
+        }
+      ],
+      "tags": [
+        "Web",
+        "Mobile",
+        "Desktop"
+      ],
+      "year": "2022"
+    }
+  ]
+}
