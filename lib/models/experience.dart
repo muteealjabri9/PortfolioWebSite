@@ -1,11 +1,13 @@
 class Company {
   final String name;
   final String position;
+  final String description;
   final String year;
 
   const Company({
     required this.name,
     required this.position,
+    required this.description,
     required this.year,
   });
 
@@ -14,6 +16,7 @@ class Company {
       name: json['name'] as String? ?? '',
       position: json['position'] as String? ?? '',
       year: json['year'] as String? ?? '',
+      description: json['description'] as String? ?? '',
     );
   }
 }

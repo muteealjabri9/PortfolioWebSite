@@ -35,6 +35,9 @@ class _AnimateWhenVisibleState extends State<AnimateWhenVisible> {
 
   @override
   Widget build(BuildContext context) {
+    if (MediaQuery.disableAnimationsOf(context)) {
+      return widget.child;
+    }
     return VisibilityDetector(
       key: ValueKey(identityHashCode(this)),
       onVisibilityChanged: (info) {

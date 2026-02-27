@@ -38,6 +38,12 @@ dependencies:
   cached_network_image: ^3.4.1
   visibility_detector: ^0.4.0+2
   flutter_animate: ^4.5.0
+  google_fonts: ^6.2.1
+  flutter_svg: ^2.0.10+1
+  path_provider: ^2.1.4
+  open_file: ^3.3.2
+  popup_menu: ^2.1.0
+  popup_dropdown: ^1.0.0
 
 dev_dependencies:
   flutter_test:
@@ -64,7 +70,8 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/data.json
-  #   - assets/cv.pdf  # uncomment when you add a CV file
+    - assets/images/
+    - assets/Mutee Ghalib Ali Aljabri.pdf
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
@@ -77,10 +84,10 @@ flutter:
   # "family" key with the font family name, and a "fonts" key with a
   # list giving the asset and other descriptors for the font. For
   # example:
-  # fonts:
-  #   - family: Schyler
-  #     fonts:
-  #       - asset: fonts/Schyler-Regular.ttf
+  fonts:
+    - family: tjwal
+      fonts:
+      - asset: assets/fonts/tajawalregular.ttf
   #       - asset: fonts/Schyler-Italic.ttf
   #         style: italic
   #   - family: Trajan Pro

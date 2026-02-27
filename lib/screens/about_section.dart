@@ -108,33 +108,42 @@ class AboutSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            const SizedBox(height: 48),
-            AnimateWhenVisible(
-              durationMs: 450,
-              slideBegin: 0.15,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    'About me',
-                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Experience, education, skills, and technologies.',
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        ),
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(height: _subsectionSpacing * 2),
+           // const SizedBox(height: 10),
+            // AnimateWhenVisible(
+            //   durationMs: 450,
+            //   slideBegin: 0.15,
+            //   child: Column(
+            //     crossAxisAlignment: CrossAxisAlignment.start,
+            //     mainAxisSize: MainAxisSize.min,
+            //     children: [
+            //       Text(
+            //         'About me',
+            //         style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+            //               fontWeight: FontWeight.bold,
+            //             ),
+            //       ),
+            //       if (data.personalInfo.tagline.isNotEmpty) ...[
+            //         const SizedBox(height: 4),
+            //         Text(
+            //           data.personalInfo.tagline,
+            //           style: Theme.of(context).textTheme.titleMedium?.copyWith(
+            //                 color: Theme.of(context).colorScheme.primary,
+            //               ),
+            //         ),
+            //       ],
+            //       const SizedBox(height: 8),
+            //       Text(
+            //         'Experience, education, skills, and technologies.',
+            //         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+            //               color: Theme.of(context).colorScheme.onSurfaceVariant,
+            //             ),
+            //       ),
+            //     ],
+            //   ),
+            // ),
+           // SizedBox(height: _subsectionSpacing * 2),
             content,
-            const SizedBox(height: 80),
+          //  const SizedBox(height: 80),
           ],
         ),
       ),
@@ -184,6 +193,15 @@ class _ExperienceCard extends StatelessWidget {
               company.position,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
+            const SizedBox(height: 4),
+            Text(
+              company.description,
+              style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                fontSize: 14,
+                color: Theme.of(context).colorScheme.onSurfaceVariant
+              ),
+            ),
+            const SizedBox(height: 4),
             if (company.year.isNotEmpty)
               Text(
                 company.year,

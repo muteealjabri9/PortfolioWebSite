@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:popup_menu/popup_menu.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'models/portfolio_data.dart';
 import 'screens/about_section.dart';
 import 'screens/home_section.dart';
 import 'screens/projects_section.dart';
 import 'services/portfolio_repository.dart';
+import 'widgets/loading_skeleton.dart';
+import 'widgets/portfolio_footer.dart';
 import 'widgets/responsive_layout.dart';
 
 void main() {
@@ -14,22 +20,58 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
+ // static const Color _primary = Color(0xFF6750A4);
+  static const Color _primary = Color(0xFF24C0B0);
+  static const Color _secondary = Color(0xFF625B71);
+  static const Color _tertiary = Color(0xFF7D5260);
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Portfolio',
+      debugShowCheckedModeBanner: false,
+      title: 'Mutee Aljabri',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        fontFamily: "tjwal",
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: _primary,
+          primary: _primary,
+          secondary: _secondary,
+          tertiary: _tertiary,
+          brightness: Brightness.light,
+        ),
+        textTheme: GoogleFonts.interTextTheme(Theme.of(context).textTheme),
         useMaterial3: true,
+        cardTheme: CardThemeData(
+          elevation: 2,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          clipBehavior: Clip.antiAlias,
+        ),
       ),
       darkTheme: ThemeData(
+        fontFamily:"tjwal",
         colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.deepPurple,
+          seedColor: _primary,
+          primary: _primary,
+          secondary: _secondary,
+          tertiary: _tertiary,
           brightness: Brightness.dark,
         ),
+        textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme.copyWith(
+
+        )),
+        //textTheme: "tjwal",
         useMaterial3: true,
+        cardTheme: CardThemeData(
+          elevation: 2,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          clipBehavior: Clip.antiAlias,
+        ),
       ),
-      themeMode: ThemeMode.system,
+      themeMode: ThemeMode.dark,
       home: const PortfolioPage(),
     );
   }
@@ -58,13 +100,39 @@ class PortfolioPage extends StatefulWidget {
 
 class _PortfolioPageState extends State<PortfolioPage> {
   final ScrollController _scrollController = ScrollController();
-  final GlobalKey<_SectionAnchorState> _keyHome = GlobalKey<_SectionAnchorState>();
-  final GlobalKey<_SectionAnchorState> _keyAbout = GlobalKey<_SectionAnchorState>();
+  final GlobalKey<_SectionAnchorState> _keyHome =
+      GlobalKey<_SectionAnchorState>();
+  final GlobalKey<_SectionAnchorState> _keyAbout =
+      GlobalKey<_SectionAnchorState>();
   final GlobalKey<_SectionAnchorState> _keyProjects =
       GlobalKey<_SectionAnchorState>();
 
-  late final Future<PortfolioData> _portfolioFuture =
-      PortfolioRepository().loadPortfolio();
+  Future<PortfolioData>? _portfolioFuture;
+  double _lastScrollOffset = 0;
+  bool _appBarVisible = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _portfolioFuture = PortfolioRepository().loadPortfolio();
+    //_scrollController.addListener(_onScroll);
+  }
+
+  void _onScroll() {
+    final offset = _scrollController.offset;
+    if (offset > 100 && offset > _lastScrollOffset && _appBarVisible) {
+      setState(() => _appBarVisible = false);
+    } else if (offset < _lastScrollOffset && !_appBarVisible) {
+      setState(() => _appBarVisible = true);
+    }
+    _lastScrollOffset = offset;
+  }
+
+  void _retryLoad() {
+    setState(() {
+      _portfolioFuture = PortfolioRepository().loadPortfolio();
+    });
+  }
 
   void _scrollToSection(GlobalKey<_SectionAnchorState> key) {
     final context = key.currentContext;
@@ -79,35 +147,106 @@ class _PortfolioPageState extends State<PortfolioPage> {
 
   @override
   void dispose() {
+    _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
     super.dispose();
   }
+  Future<void> _launchUrl(String url) async {
+    final uri = Uri.tryParse(url);
+    if (uri == null) return;
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+  }
+  FloatingActionButton buildFloating(){
+
+    return
+      FloatingActionButton(
+        backgroundColor: Colors.transparent,
+        onPressed: (){
+          _launchUrl("https://wa.me/967733736075");
+        },
+        child: SvgPicture.asset("assets/images/wa.svg"),
+      );
+  }
+late PopupMenu menu;
+  GlobalKey btnKey = GlobalKey();
 
   @override
   Widget build(BuildContext context) {
     final responsive = context.responsive;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Portfolio'),
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        actions: responsive.isMobile
-            ? null
-            : [
-                TextButton(
-                  onPressed: () => _scrollToSection(_keyHome),
-                  child: const Text('Home'),
-                ),
-                TextButton(
-                  onPressed: () => _scrollToSection(_keyAbout),
-                  child: const Text('About me'),
-                ),
-                TextButton(
-                  onPressed: () => _scrollToSection(_keyProjects),
-                  child: const Text('Projects'),
-                ),
-              ],
-      ),
+      floatingActionButton: buildFloating(),
+      appBar: _appBarVisible
+          ? AppBar(
+              leading: responsive.isMobile?
+              IconButton(
+                  key:
+                  btnKey,
+                  onPressed: (){
+
+                menu= PopupMenu(
+
+                  config: MenuConfig.forList(
+
+                    backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                    lineColor:Colors.white
+                  ),
+                    items: [
+                      MenuItem(title: 'Home',
+                          textStyle: Theme.of(
+                            context,
+                          ).textTheme.headlineSmall?.copyWith(color: Colors.white,fontSize: 11),
+                          image: Icon(Icons.home, color: Colors.white,)),
+                      MenuItem(title: 'About Me', textStyle:
+                      Theme.of(
+                        context,
+                      ).textTheme.headlineSmall?.copyWith(color: Colors.white,fontSize:11)
+                          ,image: Icon(Icons.mail, color: Colors.white,)),
+                      MenuItem(title: 'Projects',textStyle: Theme.of(
+                        context,
+                      ).textTheme.headlineSmall?.copyWith(color:
+
+                      Colors.white ,fontSize:11), image: Icon(Icons.apps, color: Colors.white,)),
+                    ],
+                    onClickMenu: (item){
+                    if(item.menuTitle == 'Home'){
+                      _scrollToSection(_keyHome);
+                    }
+                    else if(item.menuTitle == 'About Me'){
+                      _scrollToSection(_keyAbout);
+
+                    }
+                    else if(item.menuTitle == 'Projects'){
+                      _scrollToSection(_keyProjects);
+                    }
+                  },
+                    onShow: (){},
+                    onDismiss: (){}, context: context);
+                menu.show(widgetKey: btnKey);
+              }, icon:Icon(Icons.menu,color: Colors.white,))
+        :null,
+              title: const Text(''),
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+              actions: responsive.isMobile
+                  ? null
+                  : [
+                      TextButton(
+                        onPressed: () => _scrollToSection(_keyHome),
+                        child: const Text('Home'),
+                      ),
+                      TextButton(
+                        onPressed: () => _scrollToSection(_keyAbout),
+                        child: const Text('About me'),
+                      ),
+                      TextButton(
+                        onPressed: () => _scrollToSection(_keyProjects),
+                        child: const Text('Projects'),
+                      ),
+                    ],
+            )
+          : null,
       drawer: responsive.isMobile
           ? Drawer(
               child: ListView(
@@ -115,11 +254,17 @@ class _PortfolioPageState extends State<PortfolioPage> {
                 children: [
                   DrawerHeader(
                     decoration: BoxDecoration(
-                      color: Theme.of(context).colorScheme.primaryContainer,
+                      image: DecorationImage(
+                        image: AssetImage('assets/images/profile.jpg'),
+                        fit: BoxFit.cover,
+                      ),
+                      //  color: Theme.of(context).colorScheme.primaryContainer,
                     ),
                     child: Text(
-                      'Portfolio',
-                      style: Theme.of(context).textTheme.headlineSmall,
+                      'Mutee Aljabri',
+                      style: Theme.of(
+                        context,
+                      ).textTheme.headlineSmall?.copyWith(color: Colors.black),
                     ),
                   ),
                   ListTile(
@@ -152,12 +297,48 @@ class _PortfolioPageState extends State<PortfolioPage> {
         builder: (context, snapshot) {
           if (snapshot.hasError) {
             return Center(
-              child: Text('Error: ${snapshot.error}'),
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.error_outline,
+                      size: 48,
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      'Something went wrong',
+                      style: Theme.of(context).textTheme.titleMedium,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      '${snapshot.error}',
+                      style: Theme.of(context).textTheme.bodySmall,
+                      textAlign: TextAlign.center,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 24),
+                    FilledButton.icon(
+                      onPressed: _retryLoad,
+                      icon: const Icon(Icons.refresh),
+                      label: const Text('Retry'),
+                    ),
+                  ],
+                ),
+              ),
             );
           }
           if (!snapshot.hasData) {
-            return const Center(child: CircularProgressIndicator());
+            return const LoadingSkeleton();
           }
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const LoadingSkeleton();
+          }
+
           final data = snapshot.data!;
           return SingleChildScrollView(
             controller: _scrollController,
@@ -165,18 +346,28 @@ class _PortfolioPageState extends State<PortfolioPage> {
               children: [
                 _SectionAnchor(
                   key: _keyHome,
-                  child: HomeSection(data: data),
+                  child: Semantics(
+                    label: 'Home section',
+                    child: HomeSection(data: data),
+                  ),
                 ),
                 SizedBox(height: responsive.sectionSpacing),
                 _SectionAnchor(
                   key: _keyAbout,
-                  child: AboutSection(data: data),
+                  child: Semantics(
+                    label: 'About me section',
+                    child: AboutSection(data: data),
+                  ),
                 ),
                 SizedBox(height: responsive.sectionSpacing),
                 _SectionAnchor(
                   key: _keyProjects,
-                  child: ProjectsSection(data: data),
+                  child: Semantics(
+                    label: 'Projects section',
+                    child: ProjectsSection(data: data),
+                  ),
                 ),
+                PortfolioFooter(personalInfo: data.personalInfo),
               ],
             ),
           );

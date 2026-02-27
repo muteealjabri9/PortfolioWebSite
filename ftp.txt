@@ -1,0 +1,4 @@
+passowrd:port642Af@@1
+host:ftp://82.198.228.3
+port:21
+username:u936700714.palegoldenrod-mule-782474.hostingersite.com

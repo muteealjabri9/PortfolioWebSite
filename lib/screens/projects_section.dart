@@ -1,10 +1,11 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../models/portfolio_data.dart';
 import '../models/project.dart';
 import '../widgets/animate_when_visible.dart';
+import '../widgets/portfolio_image.dart';
 import '../widgets/responsive_layout.dart';
 import '../widgets/section_container.dart';
 
@@ -127,17 +128,11 @@ class _ProjectCardState extends State<_ProjectCard> {
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   )
-                : CachedNetworkImage(
-                    imageUrl: project.image,
+                : PortfolioImage(
+                    imagePath: project.image,
                     fit: BoxFit.cover,
-                    placeholder: (_, __) => const Center(
-                      child: CircularProgressIndicator(),
-                    ),
-                    errorWidget: (_, __, ___) => Icon(
-                      Icons.broken_image,
-                      size: 48,
-                      color: Theme.of(context).colorScheme.error,
-                    ),
+                    memCacheWidth: 600,
+                    memCacheHeight: 400,
                   ),
           ),
           Padding(
@@ -189,18 +184,43 @@ class _ProjectCardState extends State<_ProjectCard> {
                     spacing: 8,
                     runSpacing: 6,
                     children: project.urls.map((u) {
-                      final icon = _iconForUrlName(u.name);
-                      return IconButton(
-                        icon: Icon(icon, size: 20),
+                      return ActionChip(
+                        //  icon: Icon(_iconForUrlName(u.name), size: 20),
+                        avatar: SvgPicture.asset(
+                          "assets/images/${u.name.toLowerCase()}.svg",
+                          width: 24,
+                          height: 24,
+                          fit: BoxFit.contain,
+                          placeholderBuilder: (_) =>
+                              Icon(_iconForUrlName(u.name), size: 24),
+                        ),
+                        // avatar: Icon(_iconForUrlName(u.name), size: 20),
                         onPressed: () => _openUrl(u.url),
                         tooltip: u.name,
-                        style: IconButton.styleFrom(
-                          padding: const EdgeInsets.all(6),
-                          minimumSize: const Size(32, 32),
-                        ),
+                        label: Text(u.name),
+                        // style: IconButton.styleFrom(
+                        //   padding: const EdgeInsets.all(6),
+                        //   minimumSize: const Size(32, 32),
+                        // ),
                       );
                     }).toList(),
                   ),
+                  // Wrap(
+                  //   spacing: 8,
+                  //   runSpacing: 6,
+                  //   children: project.urls.map((u) {
+                  //     final icon = _iconForUrlName(u.name);
+                  //     return IconButton(
+                  //       icon: Icon(icon, size: 20),
+                  //       onPressed: () => _openUrl(u.url),
+                  //       tooltip: u.name,
+                  //       style: IconButton.styleFrom(
+                  //         padding: const EdgeInsets.all(6),
+                  //         minimumSize: const Size(32, 32),
+                  //       ),
+                  //     );
+                  //   }).toList(),
+                  // ),
                 ],
               ],
             ),

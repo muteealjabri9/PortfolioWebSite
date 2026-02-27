@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+/// 8px spacing grid for consistent padding/margins.
+const double spacingUnit = 8;
+
 /// Breakpoints: mobile < 600, tablet 600–900, web > 900.
 class ResponsiveLayout {
   static const double mobileBreakpoint = 600;
@@ -23,18 +26,18 @@ class ResponsiveLayout {
     return 3;
   }
 
-  /// Horizontal padding for content (responsive).
+  /// Horizontal padding for content (responsive, 8px grid).
   double get horizontalPadding {
-    if (isMobile) return 16;
-    if (isTablet) return 24;
-    return 32;
+    if (isMobile) return spacingUnit * 2; // 16
+    if (isTablet) return spacingUnit * 3; // 24
+    return spacingUnit * 4; // 32
   }
 
-  /// Section spacing (vertical gap between sections).
+  /// Section spacing (vertical gap between sections, 8px grid).
   double get sectionSpacing {
-    if (isMobile) return 48;
-    if (isTablet) return 64;
-    return 80;
+    if (isMobile) return spacingUnit * 6; // 48
+    if (isTablet) return spacingUnit * 8; // 64
+    return spacingUnit * 10; // 80
   }
 }
 

@@ -20,7 +20,10 @@ class SocialLink {
 
 class PersonalInfo {
   final String name;
+  final String tagline;
   final String about;
+  final String profileImage;
+  final String cvUrl;
   final String email;
   final String phone;
   final String address;
@@ -32,7 +35,10 @@ class PersonalInfo {
 
   const PersonalInfo({
     required this.name,
+    required this.tagline,
     required this.about,
+    required this.profileImage,
+    required this.cvUrl,
     required this.email,
     required this.phone,
     required this.address,
@@ -47,7 +53,10 @@ class PersonalInfo {
     final socialList = json['social_media'] as List<dynamic>?;
     return PersonalInfo(
       name: json['name'] as String? ?? '',
+      tagline: json['tagline'] as String? ?? '',
       about: json['about'] as String? ?? '',
+      profileImage: json['profile_image'] as String? ?? '',
+      cvUrl: json['cv_url'] as String? ?? '',
       email: json['email'] as String? ?? '',
       phone: json['phone'] as String? ?? '',
       address: json['address'] as String? ?? '',
