@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../models/portfolio_data.dart';
 import '../models/project.dart';
+import '../utilty/helper_methods.dart';
 import '../widgets/animate_when_visible.dart';
 import '../widgets/portfolio_image.dart';
 import '../widgets/responsive_layout.dart';
@@ -97,13 +98,7 @@ class _ProjectCard extends StatefulWidget {
 class _ProjectCardState extends State<_ProjectCard> {
   bool _hovered = false;
 
-  Future<void> _openUrl(String url) async {
-    final uri = Uri.tryParse(url);
-    if (uri == null) return;
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
-  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -195,7 +190,7 @@ class _ProjectCardState extends State<_ProjectCard> {
                               Icon(_iconForUrlName(u.name), size: 24),
                         ),
                         // avatar: Icon(_iconForUrlName(u.name), size: 20),
-                        onPressed: () => _openUrl(u.url),
+                        onPressed: () => openUrl(u.url),
                         tooltip: u.name,
                         label: Text(u.name),
                         // style: IconButton.styleFrom(

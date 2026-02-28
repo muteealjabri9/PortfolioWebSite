@@ -44,6 +44,9 @@ dependencies:
   open_file: ^3.3.2
   popup_menu: ^2.1.0
   popup_dropdown: ^1.0.0
+  flutter_launcher_icons: "^0.14.4"
+
+
 
 dev_dependencies:
   flutter_test:
@@ -60,6 +63,23 @@ dev_dependencies:
 # following page: https://dart.dev/tools/pub/pubspec
 
 # The following section is specific to Flutter packages.
+flutter_launcher_icons:
+    android: "launcher_icon"
+    ios: true
+    image_path: "assets/images/profile.jpg"
+    min_sdk_android: 21 # android min sdk min:16, default 21
+    web:
+      generate: true
+      image_path: "assets/images/profile.jpg"
+      background_color: "#FFFFFF"
+      theme_color: "#FFFFFF"
+    windows:
+      generate: true
+      image_path: "assets/images/profile.jpg"
+      icon_size: 48 # min:48, max:256, default: 48
+    macos:
+      generate: true
+      image_path: "assets/images/profile.jpg"
 flutter:
 
   # The following line ensures that the Material Icons font is
@@ -72,6 +92,8 @@ flutter:
     - assets/data.json
     - assets/images/
     - assets/Mutee Ghalib Ali Aljabri.pdf
+
+
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
