@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:my_portfolio/utilty/helper_methods.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../services/cv_opener_stub.dart'
@@ -43,7 +44,7 @@ class HomeSection extends StatelessWidget {
         Text(
           info.about,
           style: Theme.of(context).textTheme.bodyLarge,
-          maxLines: 3,
+          maxLines: 5,
           overflow: TextOverflow.ellipsis,
         ),
       ],
@@ -102,13 +103,13 @@ class HomeSection extends StatelessWidget {
             ActionChip(
               avatar: const Icon(Icons.email_outlined, size: 18),
               label: Text(info.email),
-              onPressed: () => _launchUrl('mailto:${info.email}'),
+              onPressed: () => openUrl('mailto:${info.email}'),
             ),
           if (info.phone.isNotEmpty)
             ActionChip(
               avatar: const Icon(Icons.phone_outlined, size: 18),
               label: Text(info.phone),
-              onPressed: () => _launchUrl('tel:${info.phone}'),
+              onPressed: () => openUrl('tel:${info.phone}'),
             ),
         ],
       ),
@@ -141,7 +142,7 @@ class HomeSection extends StatelessWidget {
             link.icon,
             width: 24,
             height: 24,
-            errorBuilder: (_, __, ___) => Icon(_iconFor(link.name), size: 24),
+            errorBuilder: (_, _, _) => Icon(_iconFor(link.name), size: 24),
           );
         } else {
           iconWidget = Icon(_iconFor(link.name));
@@ -152,7 +153,7 @@ class HomeSection extends StatelessWidget {
           curve: Curves.easeOutCubic,
           child: IconButton(
             icon: iconWidget,
-            onPressed: () => _launchUrl(link.url),
+            onPressed: () => openUrl(link.url),
             tooltip: link.name,
             style: IconButton.styleFrom(
               backgroundColor: Theme.of(
@@ -183,13 +184,7 @@ class HomeSection extends StatelessWidget {
     }
   }
 
-  Future<void> _launchUrl(String url) async {
-    final uri = Uri.tryParse(url);
-    if (uri == null) return;
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
-  }
+
 
   /// Returns true if [path] is an asset path (e.g. assets/cv.pdf).
   bool _isAssetPath(String path) =>
@@ -202,14 +197,14 @@ class HomeSection extends StatelessWidget {
     if (cv.isEmpty) {
       final email = data.personalInfo.email;
       if (email.isNotEmpty) {
-        await _launchUrl('mailto:$email');
+        await openUrl('mailto:$email');
       }
       return;
     }
     if (_isAssetPath(cv)) {
       await cv_opener.openCvFromAsset(context, cv);
     } else {
-      await _launchUrl(cv);
+      await openUrl(cv);
     }
   }
 
@@ -313,28 +308,8 @@ class _FeaturedProjectCard extends StatelessWidget {
 
   final Project project;
 
-  Future<void> _openUrl(String url) async {
-    final uri = Uri.tryParse(url);
-    if (uri == null) return;
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
-  }
 
-  IconData _iconForUrlName(String name) {
-    switch (name.toLowerCase()) {
-      case 'github':
-        return Icons.code;
-      case 'website':
-        return Icons.language;
-      case 'demo':
-        return Icons.play_circle_filled;
-      case 'google play':
-        return Icons.play_circle_filled;
-      default:
-        return Icons.link;
-    }
-  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -357,6 +332,8 @@ class _FeaturedProjectCard extends StatelessWidget {
                     ),
                   )
                 : PortfolioImage(
+                    width: 600,
+                    height: 400,
                     imagePath: project.image,
                     fit: BoxFit.cover,
                     memCacheWidth: 600,
@@ -427,10 +404,10 @@ class _FeaturedProjectCard extends StatelessWidget {
                           height: 24,
                           fit: BoxFit.contain,
                           placeholderBuilder: (_) =>
-                              Icon(_iconForUrlName(u.name), size: 24),
+                              Icon(iconForUrlName(u.name), size: 24),
                         ),
                         // avatar: Icon(_iconForUrlName(u.name), size: 20),
-                        onPressed: () => _openUrl(u.url),
+                        onPressed: () => openUrl(u.url),
                         tooltip: u.name,
                         label: Text(u.name),
                         // style: IconButton.styleFrom(

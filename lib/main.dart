@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:my_portfolio/utilty/helper_methods.dart';
 import 'package:popup_menu/popup_menu.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -151,20 +152,15 @@ class _PortfolioPageState extends State<PortfolioPage> {
     _scrollController.dispose();
     super.dispose();
   }
-  Future<void> _launchUrl(String url) async {
-    final uri = Uri.tryParse(url);
-    if (uri == null) return;
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
-  }
+
+
   FloatingActionButton buildFloating(){
 
     return
       FloatingActionButton(
         backgroundColor: Colors.transparent,
         onPressed: (){
-          _launchUrl("https://wa.me/967733736075");
+          openUrl("https://wa.me/967733736075");
         },
         child: SvgPicture.asset("assets/images/wa.svg"),
       );
