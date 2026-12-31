@@ -46,6 +46,8 @@ class PortfolioImage extends StatelessWidget {
       width: width,
       height: height,
       fit: fit,
+      cacheWidth: memCacheWidth,
+      cacheHeight: memCacheHeight,
       errorBuilder: (_, _, _) => _error(context),
     );
   }

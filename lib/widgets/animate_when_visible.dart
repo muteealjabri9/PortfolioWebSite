@@ -39,10 +39,12 @@ class _AnimateWhenVisibleState extends State<AnimateWhenVisible> {
       return widget.child;
     }
     return VisibilityDetector(
-      key: ValueKey(identityHashCode(this)),
+      key: ObjectKey(this),
       onVisibilityChanged: (info) {
         if (!_visible && info.visibleFraction >= widget.visibilityFraction) {
-          setState(() => _visible = true);
+          if (mounted) {
+            setState(() => _visible = true);
+          }
         }
       },
       child: _visible ? _buildAnimated() : Opacity(opacity: 0, child: widget.child),

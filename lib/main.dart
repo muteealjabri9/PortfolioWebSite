@@ -3,7 +3,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:my_portfolio/utilty/helper_methods.dart';
 import 'package:popup_menu/popup_menu.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import 'models/portfolio_data.dart';
 import 'screens/about_section.dart';
@@ -114,24 +113,21 @@ class _PortfolioPageState extends State<PortfolioPage> {
       GlobalKey<_SectionAnchorState>();
 
   Future<PortfolioData>? _portfolioFuture;
-  double _lastScrollOffset = 0;
-  bool _appBarVisible = true;
+  bool _precached = false;
 
   @override
   void initState() {
     super.initState();
     _portfolioFuture = PortfolioRepository().loadPortfolio();
-    //_scrollController.addListener(_onScroll);
   }
 
-  void _onScroll() {
-    final offset = _scrollController.offset;
-    if (offset > 100 && offset > _lastScrollOffset && _appBarVisible) {
-      setState(() => _appBarVisible = false);
-    } else if (offset < _lastScrollOffset && !_appBarVisible) {
-      setState(() => _appBarVisible = true);
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_precached) {
+      _precached = true;
+      precacheImage(const AssetImage('assets/images/new-logo.png'), context);
     }
-    _lastScrollOffset = offset;
   }
 
   void _retryLoad() {
@@ -153,7 +149,6 @@ class _PortfolioPageState extends State<PortfolioPage> {
 
   @override
   void dispose() {
-    _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
     super.dispose();
   }
@@ -184,8 +179,7 @@ late PopupMenu menu;
 
     return Scaffold(
       floatingActionButton: buildFloating(theme),
-      appBar: _appBarVisible
-          ? AppBar(
+      appBar: AppBar(
               leading: responsive.isMobile?
               IconButton(
                   key:
@@ -279,8 +273,7 @@ late PopupMenu menu;
                         child: const Text('Projects'),
                       ),
                     ],
-            )
-          : null,
+            ),
       drawer: responsive.isMobile
           ? Drawer(
               child: ListView(
@@ -394,30 +387,38 @@ late PopupMenu menu;
             controller: _scrollController,
             child: Column(
               children: [
-                _SectionAnchor(
-                  key: _keyHome,
-                  child: Semantics(
-                    label: 'Home section',
-                    child: HomeSection(data: data),
+                RepaintBoundary(
+                  child: _SectionAnchor(
+                    key: _keyHome,
+                    child: Semantics(
+                      label: 'Home section',
+                      child: HomeSection(data: data),
+                    ),
                   ),
                 ),
                 SizedBox(height: responsive.sectionSpacing),
-                _SectionAnchor(
-                  key: _keyAbout,
-                  child: Semantics(
-                    label: 'About me section',
-                    child: AboutSection(data: data),
+                RepaintBoundary(
+                  child: _SectionAnchor(
+                    key: _keyAbout,
+                    child: Semantics(
+                      label: 'About me section',
+                      child: AboutSection(data: data),
+                    ),
                   ),
                 ),
                 SizedBox(height: responsive.sectionSpacing),
-                _SectionAnchor(
-                  key: _keyProjects,
-                  child: Semantics(
-                    label: 'Projects section',
-                    child: ProjectsSection(data: data),
+                RepaintBoundary(
+                  child: _SectionAnchor(
+                    key: _keyProjects,
+                    child: Semantics(
+                      label: 'Projects section',
+                      child: ProjectsSection(data: data),
+                    ),
                   ),
                 ),
-                PortfolioFooter(personalInfo: data.personalInfo),
+                RepaintBoundary(
+                  child: PortfolioFooter(personalInfo: data.personalInfo),
+                ),
               ],
             ),
           );

@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:my_portfolio/utilty/helper_methods.dart';
-import 'package:url_launcher/url_launcher.dart';
-
-import '../services/cv_opener_stub.dart'
-    if (dart.library.io) '../services/cv_opener_io.dart' as cv_opener;
 
 import '../models/portfolio_data.dart';
 import '../models/project.dart';
@@ -193,28 +189,6 @@ class HomeSection extends StatelessWidget {
   }
 
 
-
-  /// Returns true if [path] is an asset path (e.g. assets/cv.pdf).
-  bool _isAssetPath(String path) =>
-      path.isNotEmpty && path.startsWith('assets/');
-
-  Future<void> _onDownloadCv(BuildContext context) async {
-    final cv = data.personalInfo.cvUrl.isNotEmpty
-        ? data.personalInfo.cvUrl
-        : (cvUrl ?? '');
-    if (cv.isEmpty) {
-      final email = data.personalInfo.email;
-      if (email.isNotEmpty) {
-        await openUrl('mailto:$email');
-      }
-      return;
-    }
-    if (_isAssetPath(cv)) {
-      await cv_opener.openCvFromAsset(context, cv);
-    } else {
-      await openUrl(cv);
-    }
-  }
 
   List<Project> get _featuredProjects =>
       data.projects.where((p) => p.isFeatured).toList();
