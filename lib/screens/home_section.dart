@@ -51,13 +51,21 @@ class HomeSection extends StatelessWidget {
     );
 
     final profileImage = info.profileImage.isNotEmpty
-        ? ClipRRect(
-            borderRadius: BorderRadius.circular(12),
+        ? Container(
+            width: 160,
+            height: 160,
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.surface,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.35),
+                width: 1.5,
+              ),
+            ),
             child: PortfolioImage(
               imagePath: info.profileImage,
-              width: 160,
-              height: 160,
-              fit: BoxFit.cover,
+              fit: BoxFit.contain,
               memCacheWidth: 320,
               memCacheHeight: 320,
             ),

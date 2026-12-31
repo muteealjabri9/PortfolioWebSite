@@ -1,11 +1,11 @@
 {
-    "name": "Portfolio",
-    "short_name": "Portfolio",
+    "name": "Mutee Aljabri",
+    "short_name": "MA Portfolio",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#FFFFFF",
-    "theme_color": "#FFFFFF",
-    "description": "Personal portfolio – experience, projects, and contact.",
+    "background_color": "#0A0E17",
+    "theme_color": "#074EE9",
+    "description": "Mutee Aljabri – Software Engineer Portfolio: experience, projects, and contact.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

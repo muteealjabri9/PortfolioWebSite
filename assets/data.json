@@ -11,7 +11,7 @@
     "state": "CA",
     "zip": "0000",
     "country": "Ye",
-    "profile_image": "assets/images/profile.jpg",
+    "profile_image": "assets/images/new-logo.png",
     "cv_url": "assets/Mutee Ghalib Ali Aljabri.pdf",
     "social_media": [
       {
@@ -98,7 +98,6 @@
       "level": "90%"
     }
   ],
-
   "technologies": [
     {
       "name": "Kotlin",
@@ -155,11 +154,9 @@
     {
       "name": "Find the Difference",
       "image": "assets/images/project1.png",
-
       "is_featured": true,
       "description": "Find the Differences is a fun puzzle game where player must spot the differences between two images.",
       "urls": [
-      
         {
           "name": "Google Play",
           "url": "https://play.google.com/store/apps/details?id=com.moteadev.find_differnces_game"
@@ -186,7 +183,6 @@
           "name": "Android",
           "icon": "android"
         }
-        
       ],
       "tags": [
         "Flutter",
@@ -194,18 +190,15 @@
         "SQLite",
         "Dart",
         "Android"
-        
       ],
       "year": "2024"
     },
     {
       "name": "Word Hunt",
       "image": "assets/images/project2.png",
-
       "is_featured": true,
       "description": "A fun word search puzzle game to challenge your brain anytime!",
       "urls": [
-      
         {
           "name": "Google Play",
           "url": "https://play.google.com/store/apps/details?id=com.moteadev.cross_words"
@@ -245,11 +238,9 @@
     {
       "name": "News Now",
       "image": "assets/images/project3.png",
-
       "is_featured": true,
       "description": "NewsNow Your personalized, real-time news app delivering the latest stories that matter, right when you need them.",
       "urls": [
-      
         {
           "name": "Google Play",
           "url": "https://play.google.com/store/apps/details?id=com.mutee.newsapp"
@@ -276,7 +267,6 @@
           "name": "Jetpack Compose",
           "icon": "jetpack_compose"
         }
-        
       ],
       "tags": [
         "News",
@@ -287,18 +277,15 @@
         "Coroutines",
         "Room",
         "Retrofit"
-   
       ],
       "year": "2024"
     },
     {
       "name": "Electronic Tasbeeh App",
       "image": "assets/images/project4.png",
-
       "is_featured": true,
       "description": "Electronic Tasbeeh is a simple and elegant Flutter application designed to help users perform Tasbeeh easily using a digital counter with a clean and calming user interface.",
       "urls": [
-      
         {
           "name": "GitHub",
           "url": "https://github.com/muteealjabri9/misbaha"
@@ -309,26 +296,20 @@
           "name": "Android",
           "icon": "android"
         }
-       
-        
       ],
       "tags": [
         "Flutter",
         "Android",
         "Dart"
-        
-   
       ],
       "year": "2025"
     },
     {
       "name": "Library Management API",
       "image": "assets/images/project5.png",
-
       "is_featured": false,
       "description": "A simple Spring Boot project that creates a RESTful API for managing a library using Hard Coded Data (no database).The project demonstrates how to build basic APIs for managing users, books, and borrow operations.",
       "urls": [
-      
         {
           "name": "GitHub",
           "url": "https://github.com/muteealjabri9/library-management-api"
@@ -339,27 +320,21 @@
           "name": "Android",
           "icon": "android"
         }
-       
-        
       ],
       "tags": [
         "Java",
         "Spring Boot",
         "Backend",
         "API"
-        
-   
       ],
       "year": "2025"
     },
     {
       "name": "Task Management API ",
       "image": "assets/images/project6.png",
-
       "is_featured": false,
       "description": "A straightforward and lightweight RESTful API for managing tasks, built with Java and Spring Boot. This project uses an in-memory List as a fake data source to demonstrate basic CRUD (Create, Read, Update, Delete) functionalities.",
       "urls": [
-      
         {
           "name": "GitHub",
           "url": "https://github.com/muteealjabri9/task-managment-api"
@@ -370,16 +345,12 @@
           "name": "Android",
           "icon": "android"
         }
-       
-        
       ],
       "tags": [
         "Java",
         "Spring Boot",
         "Backend",
         "API"
-        
-   
       ],
       "year": "2025"
     }

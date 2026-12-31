@@ -66,20 +66,22 @@ dev_dependencies:
 flutter_launcher_icons:
     android: "launcher_icon"
     ios: true
-    image_path: "assets/images/profile.jpg"
+    remove_alpha_ios: true
+    background_color_ios: "#FFFFFF"
+    image_path: "assets/images/new-logo.png"
     min_sdk_android: 21 # android min sdk min:16, default 21
     web:
       generate: true
-      image_path: "assets/images/profile.jpg"
-      background_color: "#FFFFFF"
-      theme_color: "#FFFFFF"
+      image_path: "assets/images/new-logo.png"
+      background_color: "#0A0E17"
+      theme_color: "#074EE9"
     windows:
       generate: true
-      image_path: "assets/images/profile.jpg"
+      image_path: "assets/images/new-logo.png"
       icon_size: 48 # min:48, max:256, default: 48
     macos:
       generate: true
-      image_path: "assets/images/profile.jpg"
+      image_path: "assets/images/new-logo.png"
 flutter:
 
   # The following line ensures that the Material Icons font is

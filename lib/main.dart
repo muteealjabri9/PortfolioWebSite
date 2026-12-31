@@ -21,23 +21,28 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
- // static const Color _primary = Color(0xFF6750A4);
-  static const Color _primary = Color(0xFF24C0B0);
-  static const Color _secondary = Color(0xFF625B71);
-  static const Color _tertiary = Color(0xFF7D5260);
+  static const Color _primary = Color(0xFF074EE9);
+  static const Color _secondary = Color(0xFF0EA5E9);
+  static const Color _tertiary = Color(0xFF6366F1);
+  static const Color _darkBackground = Color(0xFF0A0E17);
+  static const Color _darkSurface = Color(0xFF111827);
+  static const Color _darkSurfaceElevated = Color(0xFF1E293B);
+  static const Color _lightBackground = Color(0xFFF8FAFC);
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Mutee Aljabri',
+      title: 'Mutee Aljabri | Software Engineer',
       theme: ThemeData(
         fontFamily: "tjwal",
+        scaffoldBackgroundColor: _lightBackground,
         colorScheme: ColorScheme.fromSeed(
           seedColor: _primary,
           primary: _primary,
           secondary: _secondary,
           tertiary: _tertiary,
+          surface: Colors.white,
           brightness: Brightness.light,
         ),
         textTheme: GoogleFonts.interTextTheme(Theme.of(context).textTheme),
@@ -51,18 +56,18 @@ class MyApp extends StatelessWidget {
         ),
       ),
       darkTheme: ThemeData(
-        fontFamily:"tjwal",
+        fontFamily: "tjwal",
+        scaffoldBackgroundColor: _darkBackground,
         colorScheme: ColorScheme.fromSeed(
           seedColor: _primary,
           primary: _primary,
           secondary: _secondary,
           tertiary: _tertiary,
+          surface: _darkSurface,
+          surfaceContainerHighest: _darkSurfaceElevated,
           brightness: Brightness.dark,
         ),
-        textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme.copyWith(
-
-        )),
-        //textTheme: "tjwal",
+        textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme),
         useMaterial3: true,
         cardTheme: CardThemeData(
           elevation: 2,
@@ -154,16 +159,20 @@ class _PortfolioPageState extends State<PortfolioPage> {
   }
 
 
-  FloatingActionButton buildFloating(){
-
-    return
-      FloatingActionButton(
-        backgroundColor: Colors.transparent,
-        onPressed: (){
-          openUrl("https://wa.me/967733736075");
-        },
-        child: SvgPicture.asset("assets/images/wa.svg"),
-      );
+  FloatingActionButton buildFloating(ThemeData theme) {
+    return FloatingActionButton(
+      backgroundColor: theme.colorScheme.surface,
+      elevation: 4,
+      shape: CircleBorder(
+        side: BorderSide(
+          color: theme.colorScheme.primary.withValues(alpha: 0.4),
+        ),
+      ),
+      onPressed: () {
+        openUrl("https://wa.me/967733736075");
+      },
+      child: SvgPicture.asset("assets/images/wa.svg"),
+    );
   }
 late PopupMenu menu;
   GlobalKey btnKey = GlobalKey();
@@ -171,9 +180,10 @@ late PopupMenu menu;
   @override
   Widget build(BuildContext context) {
     final responsive = context.responsive;
+    final theme = Theme.of(context);
 
     return Scaffold(
-      floatingActionButton: buildFloating(),
+      floatingActionButton: buildFloating(theme),
       appBar: _appBarVisible
           ? AppBar(
               leading: responsive.isMobile?
@@ -186,25 +196,18 @@ late PopupMenu menu;
 
                   config: MenuConfig.forList(
 
-                    backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-                    lineColor:Colors.white
+                    backgroundColor: theme.colorScheme.surface,
+                    lineColor: theme.colorScheme.outlineVariant,
                   ),
                     items: [
                       MenuItem(title: 'Home',
-                          textStyle: Theme.of(
-                            context,
-                          ).textTheme.headlineSmall?.copyWith(color: Colors.white,fontSize: 11),
-                          image: Icon(Icons.home, color: Colors.white,)),
+                          textStyle: theme.textTheme.headlineSmall?.copyWith(color: theme.colorScheme.onSurface, fontSize: 11),
+                          image: Icon(Icons.home, color: theme.colorScheme.primary)),
                       MenuItem(title: 'About Me', textStyle:
-                      Theme.of(
-                        context,
-                      ).textTheme.headlineSmall?.copyWith(color: Colors.white,fontSize:11)
-                          ,image: Icon(Icons.mail, color: Colors.white,)),
-                      MenuItem(title: 'Projects',textStyle: Theme.of(
-                        context,
-                      ).textTheme.headlineSmall?.copyWith(color:
-
-                      Colors.white ,fontSize:11), image: Icon(Icons.apps, color: Colors.white,)),
+                      theme.textTheme.headlineSmall?.copyWith(color: theme.colorScheme.onSurface, fontSize: 11)
+                          ,image: Icon(Icons.mail, color: theme.colorScheme.primary)),
+                      MenuItem(title: 'Projects',textStyle: theme.textTheme.headlineSmall?.copyWith(color:
+                      theme.colorScheme.onSurface, fontSize: 11), image: Icon(Icons.apps, color: theme.colorScheme.primary)),
                     ],
                     onClickMenu: (item){
                     if(item.menuTitle == 'Home'){
@@ -221,23 +224,58 @@ late PopupMenu menu;
                     onShow: (){},
                     onDismiss: (){}, context: context);
                 menu.show(widgetKey: btnKey);
-              }, icon:Icon(Icons.menu,color: Colors.white,))
+              }, icon: Icon(Icons.menu, color: theme.colorScheme.onSurface))
         :null,
-              title: const Text(''),
-              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+              title: InkWell(
+                onTap: () => _scrollToSection(_keyHome),
+                borderRadius: BorderRadius.circular(8),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Image.asset(
+                        'assets/images/new-logo.png',
+                        height: 28,
+                        fit: BoxFit.contain,
+                      ),
+                      const SizedBox(width: 10),
+                      Text(
+                        'Mutee Aljabri',
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: -0.3,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              backgroundColor: theme.scaffoldBackgroundColor,
+              elevation: 0,
+              scrolledUnderElevation: 0,
               actions: responsive.isMobile
                   ? null
                   : [
                       TextButton(
                         onPressed: () => _scrollToSection(_keyHome),
+                        style: TextButton.styleFrom(
+                          foregroundColor: theme.colorScheme.onSurface,
+                        ),
                         child: const Text('Home'),
                       ),
                       TextButton(
                         onPressed: () => _scrollToSection(_keyAbout),
+                        style: TextButton.styleFrom(
+                          foregroundColor: theme.colorScheme.onSurface,
+                        ),
                         child: const Text('About me'),
                       ),
                       TextButton(
                         onPressed: () => _scrollToSection(_keyProjects),
+                        style: TextButton.styleFrom(
+                          foregroundColor: theme.colorScheme.onSurface,
+                        ),
                         child: const Text('Projects'),
                       ),
                     ],
@@ -250,17 +288,33 @@ late PopupMenu menu;
                 children: [
                   DrawerHeader(
                     decoration: BoxDecoration(
-                      image: DecorationImage(
-                        image: AssetImage('assets/images/profile.jpg'),
-                        fit: BoxFit.cover,
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          theme.scaffoldBackgroundColor,
+                          theme.colorScheme.primary.withValues(alpha: 0.28),
+                        ],
                       ),
-                      //  color: Theme.of(context).colorScheme.primaryContainer,
                     ),
-                    child: Text(
-                      'Mutee Aljabri',
-                      style: Theme.of(
-                        context,
-                      ).textTheme.headlineSmall?.copyWith(color: Colors.black),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Image.asset(
+                          'assets/images/new-logo.png',
+                          height: 44,
+                          fit: BoxFit.contain,
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          'Mutee Aljabri',
+                          style: theme.textTheme.headlineSmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: theme.colorScheme.onSurface,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                   ListTile(

@@ -49,12 +49,18 @@ class PortfolioFooter extends StatelessWidget {
         horizontal: responsive.horizontalPadding,
       ),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest.withOpacity(0.5),
+        color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
       ),
       child: SectionContainer(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            Image.asset(
+              'assets/images/new-logo.png',
+              height: 36,
+              fit: BoxFit.contain,
+            ),
+            SizedBox(height: spacingUnit * 2),
             if (personalInfo.socialMedia.isNotEmpty) ...[
               Wrap(
                 spacing: 12,
@@ -92,9 +98,10 @@ class PortfolioFooter extends StatelessWidget {
                       onPressed: () => _launchUrl(link.url),
                       tooltip: link.name,
                       style: IconButton.styleFrom(
-                        backgroundColor: Theme.of(
-                          context,
-                        ).colorScheme.surfaceContainerHighest,
+                        backgroundColor: theme.colorScheme.surfaceContainerHighest,
+                        side: BorderSide(
+                          color: theme.colorScheme.primary.withValues(alpha: 0.25),
+                        ),
                       ),
                     ),
                   );
