@@ -78,7 +78,7 @@ class PortfolioFooter extends StatelessWidget {
                       link.icon,
                       width: 24,
                       height: 24,
-                      errorBuilder: (_, __, ___) => Icon(_iconFor(link.name), size: 24),
+                      errorBuilder: (_, _, _) => Icon(_iconFor(link.name), size: 24),
                     );
                   } else {
                     iconWidget = Icon(_iconFor(link.name));

@@ -37,8 +37,8 @@ class PortfolioImage extends StatelessWidget {
         fit: fit,
         memCacheWidth: memCacheWidth,
         memCacheHeight: memCacheHeight,
-        placeholder: (_, __) => _loading(context),
-        errorWidget: (_, __, ___) => _error(context),
+        placeholder: (_, _) => _loading(context),
+        errorWidget: (_, _, _) => _error(context),
       );
     }
     return Image.asset(
@@ -46,7 +46,7 @@ class PortfolioImage extends StatelessWidget {
       width: width,
       height: height,
       fit: fit,
-      errorBuilder: (_, __, ___) => _error(context),
+      errorBuilder: (_, _, _) => _error(context),
     );
   }
 
