@@ -56,7 +56,7 @@ class LoadingSkeleton extends StatelessWidget {
                         mainAxisSpacing: spacingUnit * 2,
                       ),
                       itemCount: 6,
-                      itemBuilder: (_, __) => Card(
+                      itemBuilder: (_, _) => Card(
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
